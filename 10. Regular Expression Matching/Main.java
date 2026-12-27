@@ -25,7 +25,8 @@ class Solution {
             char ch = p.charAt(j);
             // System.out.println("Star : "+i+", "+j);
 
-            while(i < m && (ch == '.' || s.charAt(i) == ch)) {
+            flag = flag || match(s, p, i, k+1);
+            while(!flag && i < m && (ch == '.' || s.charAt(i) == ch)) {
                 i++;
                 flag = flag || match(s, p, i, k+1);
             }
