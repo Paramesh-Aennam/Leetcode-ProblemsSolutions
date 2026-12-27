@@ -13,6 +13,9 @@ class Solution {
         if(i == m && j == n) {
             return true;
         } else if (i == m || j == n) {
+            if(i == m) {
+                return tryToReduce(p, j) == n;
+            }
             return false;
         }
 
@@ -36,6 +39,18 @@ class Solution {
 
         return flag;
     }
-}
 
-// for before version: wrong testCase : s = "aab", p = "c*a*b"
+    private int tryToReduce(String p, int i) {
+        // System.out.println("TYUIOp: "+i);
+        while(i < n) {
+            if(i == n-1) {
+                return i;
+            } else if (p.charAt(i+1) == '*') {
+                i += 2;
+            } else {
+                return i;
+            }
+        }
+        return i;
+    } 
+}
