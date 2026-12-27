@@ -20,19 +20,22 @@ class Solution {
         boolean flag = false;
         if(k < n && p.charAt(k) == '*') {
             char ch = p.charAt(j);
-            // System.out.println("Star");
+            // System.out.println("Star : "+i+", "+j);
 
             while(i < m && (ch == '.' || s.charAt(i) == ch)) {
                 i++;
                 flag = flag || match(s, p, i, k+1);
             }
-            j = k+1;
-            // System.out.println("end\n\n");
+            // System.out.println("end: "+i+", "+k+"\n\n");
             flag = flag || match(s, p, i, k+1);
         } else if(p.charAt(j) == '.') {
+            return match(s, p, i+1, j+1);
+        } else if(s.charAt(i) == p.charAt(j)) {
             return match(s, p, i+1, j+1);
         }
 
         return flag;
     }
 }
+
+// for before version: wrong testCase : s = "aab", p = "c*a*b"
